@@ -1,47 +1,34 @@
 import { Link, useLocation } from 'react-router-dom';
-import './HeaderItems.css';
-import { useEffect } from 'react';
+import { useI18n } from '../../../i18n/index.js';
+import { pageFromPath } from '../../../i18n/routes.js';
+
+// `key` is the label in the dictionaries (t.nav), `hash` a section of the page
+const ITEMS = [
+  { key: 'home', page: 'home', hash: 'hlavni' },
+  { key: 'about', page: 'about' },
+  { key: 'music', page: 'music' },
+  { key: 'gallery', page: 'gallery' },
+  { key: 'contact', page: 'home', hash: 'kontakt' },
+];
 
 export const HeaderItems = ({ onSelect }) => {
-  const location = useLocation();
-
-  const handleClick = (id) => {
-    const section = document.getElementById(id);
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth' });
-    }
-    onSelect(); // zavře hamburger menu
-  };
+  const { pathname } = useLocation();
+  const { t, path } = useI18n();
+  const currentPage = pageFromPath(pathname);
 
   return (
     <>
-      <Link
-        to={{ pathname: '/', hash: '#hlavni' }}
-        className="menu-item"
-        onClick={() => handleClick('hlavni')}
-      >
-        Hlavní
-      </Link>
-
-      <Link to="/about-full" className="menu-item" onClick={onSelect}>
-        O nás
-      </Link>
-
-      <Link
-        to={{ pathname: '/', hash: '#galerie' }}
-        className="menu-item"
-        onClick={() => handleClick('galerie')}
-      >
-        Galerie
-      </Link>
-
-      <Link
-        to={{ pathname: '/', hash: '#contact' }}
-        className="menu-item"
-        onClick={() => handleClick('contact')}
-      >
-        Kontakt
-      </Link>
+      {ITEMS.map(({ key, page, hash }) => (
+        <Link
+          key={key}
+          to={path(page, hash)}
+          className="menu-item"
+          aria-current={!hash && page === currentPage ? 'page' : undefined}
+          onClick={onSelect}
+        >
+          {t.nav[key]}
+        </Link>
+      ))}
     </>
   );
 };

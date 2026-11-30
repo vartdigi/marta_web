@@ -1,155 +1,208 @@
-@import url('https://fonts.googleapis.com/css2?family=Allura&family=Baskervville:ital@0;1&family=Kaisei+Tokumin&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lunasima:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Sora:wght@100..800&display=swap');
-
-body,
-html {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  width: 100%;
-
+/* The hero background is the photo's wall colour and the photo's top edge fades
+   into it, so the wall "continues" upward and the title sits on it – on the
+   image, but above the faces and instruments. */
+.hero {
+	--wall: #c2bec0;
+	background: var(--wall);
+	/* room for the transparent header that overlays the hero */
+	padding-top: 64px;
 }
 
-
-
-.HlavniFotka {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  top: 0;
-
+.hero__title {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	padding: clamp(16px, 3vw, 40px) var(--gutter) clamp(20px, 3vw, 36px);
 }
 
-
-.logo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  z-index: 10;
-
-
-
-
-
+.hero__logo {
+	--marta-size: clamp(44px, 9vw, 120px);
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin: 0;
+	font-weight: 400;
 }
 
-.MainPic {
-  height: 100%;
-  flex-shrink: 0;
-  width: 100%;
-  object-fit: cover;
-
-
+.hero__marta {
+	font-family: var(--font-logo);
+	font-weight: 700;
+	font-size: var(--marta-size);
+	line-height: 1;
+	letter-spacing: 0.38em;
+	/* letter-spacing adds space after the last letter – re-centre the word */
+	margin-right: -0.38em;
+	animation: heroSlideUp 1.5s ease-out both;
 }
 
-.MainText {
-  color: #000;
-  text-align: center;
-  font-family: 'Sora', sans-serif;
-  font-size: 80px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: normal;
-  letter-spacing: 30.72px;
-  transform: translateY(20px);
-  animation: slideUp 1.5s ease-out forwards;
-  transition: transform 0.3s ease, color 0.3s ease;
-  z-index: 10;
+/* soft shadow "cast" by MARTA on the wall – darkest just under the letters,
+   fading out to the sides and downward */
+.hero__stin {
+	display: block;
+	width: calc(var(--marta-size) * 6);
+	max-width: 100%;
+	height: calc(var(--marta-size) * 0.3);
+	margin-top: calc(var(--marta-size) * 0.1);
+	background: radial-gradient(
+		ellipse 50% 100% at 50% 0%,
+		rgba(0, 0, 0, 0.2) 0%,
+		rgba(0, 0, 0, 0.1) 50%,
+		transparent 100%
+	);
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.hero__duo {
+	font-family: var(--font-duo);
+	font-size: clamp(22px, 2.6vw, 36px);
+	line-height: 1;
+	margin-top: calc(var(--marta-size) * -0.02);
 }
 
-
-
-
-.MainCitat {
-  color: #000;
-  font-family: "Lunasima", sans-serif;
-  font-size: 20px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 1.5;
-  position: absolute;
-  z-index: 10;
-  bottom: 10rem;
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  transform: rotate(180deg)
+.hero__tagline {
+	margin: clamp(20px, 2.5vw, 28px) 0 0;
 }
 
-.Autor {
-  font-size: 16px;
+/* one "label" style for all the small hero text (tagline + quote):
+   small tracked capitals, so only MARTA / duo carry their own typefaces */
+.hero__tagline,
+.hero__quote {
+	font-family: var(--font-nav);
+	font-size: clamp(12px, 1.1vw, 14px);
+	font-weight: 400;
+	line-height: 1.5;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: #2f2d2e;
 }
 
-.duo {
-  color: #000;
-  font-family: "Kaisei Tokumin", serif;
-  font-size: 20px;
-  font-style: normal;
-  line-height: normal;
-  margin-top: -90px;
-  z-index: 10;
-
+.hero__photo {
+	position: relative;
+	/* tuck the photo's (wall-only) top edge under the title */
+	margin-top: clamp(-48px, -4vw, -16px);
 }
 
-.Stin {
-
-
-  width: 550px;
-  height: auto;
-  margin-top: -60px;
-  z-index: 1;
+.hero__photo img {
+	width: 100%;
+	aspect-ratio: 3 / 2;
+	max-height: 80svh;
+	object-fit: cover;
+	object-position: 50% 0;
+	-webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%);
+	mask-image: linear-gradient(to bottom, transparent 0, #000 9%);
 }
 
-@media screen and (max-width: 768px) {
-  section#Main_page .MainText {
-    font-size: 30px;
-    letter-spacing: 10px;
-    transform: translateY(0);
-    text-align: center;
-    margin: 0;
-    padding: 0;
-  }
+/* Einstein quote – vertical on the white wall left of the cello */
+.hero__quote {
+	position: absolute;
+	left: clamp(16px, 3.5vw, 56px);
+	top: 9%;
+	margin: 0;
+	display: flex;
+	/* quote and author on one line */
+	gap: 0.8em;
+	white-space: nowrap;
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+}
 
+.hero__quote p {
+	margin: 0;
+}
 
+.hero__quote cite {
+	font-style: normal;
+}
 
-  .MainCitat {
-    position: absolute;
-    top: 1rem;
-    font-size: 14px;
-    text-align: center;
-  }
+@keyframes heroSlideUp {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
 
-  .Autor {
-    font-size: 12px;
-    text-align: center;
-  }
+@media (max-width: 700px) {
+	.hero__photo img {
+		aspect-ratio: 4 / 3;
+	}
+}
 
-  .MainPic {
-    object-fit: contain;
-    width: 100%;
-    height: fit-content
-  }
+/* the header is taller on mobile / tablet (see Header.css) */
+@media (max-width: 900px) {
+	.hero {
+		padding-top: 120px;
+	}
+}
 
-  .HlavniFotka {
-    position: relative;
-    width: 100%;
-    height: 30vh;
-    overflow: hidden;
-  }
+/* mobile + tablet: quote sits below the photo, horizontal and centred */
+@media (max-width: 1024px) {
+	.hero__quote {
+		position: static;
+		writing-mode: horizontal-tb;
+		transform: none;
+		flex-direction: column;
+		gap: 2px;
+		align-items: center;
+		white-space: normal;
+		padding: 16px var(--gutter);
+		text-align: center;
+	}
+}
 
+/* desktop: more air above "MARTA", tighter under the tagline, photo pulled up */
+@media (min-width: 1025px) {
+	.hero__title {
+		padding-top: 60px;
+		/* padding-bottom: 8px; */
+	}
+
+	/* the tagline leaves the title block (see below), so the photo needs less
+	   pull-up to stay where it was */
+	.hero__photo {
+		margin-top: -128px;
+	}
+
+	/* centre the quote in the first screen: position it against the whole hero */
+	.hero {
+		position: relative;
+	}
+
+	.hero__photo {
+		position: static;
+	}
+
+	.hero__quote {
+		top: 50svh;
+		transform: translateY(-50%) rotate(180deg);
+	}
+
+	/* tagline mirrors the quote: vertical on the right edge, centred in the
+	   first screen. The title block stops being the positioning context so the
+	   tagline is placed against the whole hero; the logo keeps itself above
+	   the photo. */
+	.hero__title {
+		position: static;
+	}
+
+	.hero__logo {
+		z-index: 1;
+	}
+
+	.hero__tagline {
+		position: absolute;
+		z-index: 1;
+		right: clamp(16px, 3.5vw, 56px);
+		top: 50svh;
+		margin: 0;
+		writing-mode: vertical-rl;
+		transform: translateY(-50%);
+		white-space: nowrap;
+	}
 }

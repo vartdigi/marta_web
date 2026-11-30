@@ -1,55 +1,107 @@
-@import url('https://fonts.googleapis.com/css2?family=Allura&family=Baskervville:ital@0;1&family=Kaisei+Tokumin&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lunasima:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Sora:wght@100..800&display=swap');
-
-/* ----------------------------- */
-/* ZÁKLADNÍ STYLY DESKTOP MENU   */
-/* ----------------------------- */
-.desktop-menu {
+.site-header {
+  position: relative;
+  z-index: 50;
   display: flex;
-  justify-content: end;
   align-items: center;
-  z-index: 10;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px var(--gutter);
+  background: var(--bg);
+  font-family: var(--font-nav);
+}
+
+/* home page: header floats transparently over the hero's wall colour */
+.site-header--overlay {
   position: absolute;
   top: 0;
   left: 0;
-  right: 100px;
-  padding: 16px 24px;
-  font-family: "Lunasima", sans-serif;
-  font-size: 24px;
-  font-weight: 400;
-  margin: 0;
+  right: 0;
+  background: transparent;
+}
+
+/* small wordmark – same fonts as the hero title */
+.site-logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--text);
+  /* pushes the navigation, language switch and menu button to the right */
+  margin-right: auto;
+}
+
+.site-logo__marta {
+  font-family: var(--font-logo);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.3em;
+}
+
+.site-logo__duo {
+  font-family: var(--font-duo);
+  font-size: 16px;
 }
 
 .navigation {
   display: flex;
   gap: 40px;
-  font-family: "Lunasima", sans-serif;
   font-size: 20px;
-  justify-content: flex-end;
   align-items: center;
 }
 
-.navigation a {
+.navigation a,
+.hamburger-menu a {
   text-decoration: none;
-  color: #000;
+  color: var(--text);
   font-weight: 400;
   transition: color 0.2s ease;
 }
 
-.navigation a:hover {
-  color: #3E3274;
+.navigation a:hover,
+.navigation a[aria-current='page'] {
+  color: var(--accent);
 }
 
-/* ----------------------------- */
-/* HAMBURGER MENU (MOBILNÍ)      */
-/* ----------------------------- */
+/* ---------- language switch: 🇨🇿 / 🇬🇧 ---------- */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  color: var(--muted);
+  /* flags and the "/" are controls, not text – they can't be selected with the cursor */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* the flags are emoji; the current language is full colour, the other faded */
+.lang-switch a,
+.lang-switch__current {
+  font-size: 26px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.lang-switch a {
+  opacity: 0.45;
+  filter: grayscale(0.6);
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.lang-switch a:hover,
+.lang-switch a:focus-visible {
+  opacity: 1;
+  filter: none;
+}
+
+/* ---------- hamburger (mobile / tablet) ---------- */
 .menu-icon-button {
   display: none;
   background: none;
   border: none;
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  z-index: 101;
+  padding: 8px;
+  margin: -8px;
+  cursor: pointer;
 }
 
 .menu-icon {
@@ -58,57 +110,56 @@
 }
 
 .hamburger-menu {
-  display: none;
-  background-color: white;
-  padding: 40px 0;
-  font-family: inherit;
-  text-align: center;
   position: absolute;
-  top: 70px;
+  top: 100%;
+  left: 0;
   right: 0;
-  width: 100vw;
-  z-index: 100;
+  display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 8px;
+  padding: 24px 0 32px;
+  background: var(--surface);
+  text-align: center;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
 }
 
 .hamburger-menu a {
-  text-decoration: none;
-  color: black;
-  font-weight: 500;
-  padding: 10px 0;
   display: block;
+  padding: 10px 0;
   font-size: 20px;
-  font-family: "Lunasima", sans-serif;
+  font-weight: 500;
 }
 
-/* ----------------------------- */
-/* MEDIA QUERIES                 */
-/* ----------------------------- */
+@media (max-width: 900px) {
+  /* more air above and below the logo (the hero's padding-top matches this) */
+  .site-header {
+    padding-block: 44px;
+    /* logo, flags and menu button must fit next to each other on a 320px phone */
+    gap: 16px;
+  }
 
-/* MOBILNÍ ZOBRAZENÍ */
-@media (max-width: 768px) {
-  .desktop-menu {
+  .navigation {
     display: none;
   }
 
   .menu-icon-button {
     display: block;
-  }
-
-  .hamburger-menu.open {
-    display: flex;
+    flex-shrink: 0;
   }
 }
 
-/* DESKTOP ZOBRAZENÍ */
-@media (min-width: 769px) {
-  .desktop-menu {
-    display: flex;
+@media (min-width: 901px) {
+  /* a little more air above the logo and navigation on desktop */
+  .site-header {
+    padding-top: 28px;
   }
 
-  .menu-icon-button,
+  /* same distance from the navigation as its links have between them */
+  .lang-switch {
+    margin-left: 16px;
+  }
+
   .hamburger-menu {
-    display: none !important;
+    display: none;
   }
 }

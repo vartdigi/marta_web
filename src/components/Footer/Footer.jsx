@@ -1,40 +1,41 @@
 import './Footer.css';
-import FooterPic from '../../../assets/Footer.png';
+import FooterPic from '../../../assets/Footer.webp';
 import { FaEnvelope, FaInstagram, FaPhone } from 'react-icons/fa';
-import Sipka from '../../../assets/sipka.svg';
+import { CONTACT } from '../../data/site.js';
+import { useI18n } from '../../i18n/index.js';
 
 export const Footer = () => {
+  const { t } = useI18n();
   return (
-    <footer id="contact">
-      <div className="containter-footer">
-        <div className="sipka">
-          <img src={Sipka} alt="šipka" className="arrow" />
-        </div>
-        <img className="Footer" src={FooterPic} alt="Footer" />
-        <div className="Info">
-          <div className="Email item">
-            <FaEnvelope className="icon" />
-            <a href="mailto:mmmarta.duo@gmail.com">mmmarta.duo@gmail.com</a>
-          </div>
-          <div className="Insta item">
-            <FaInstagram className="icon" />
-            <a
-              href="https://www.instagram.com/mmmarta.duo"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              @marta.duo
+    <footer id="contact" className="site-footer">
+      <img
+        className="footer__banner"
+        src={FooterPic}
+        width="1459"
+        height="888"
+        loading="lazy"
+        alt={t.footer.bannerAlt}
+      />
+
+      {/* contacts sit under the banner, so they never overlap its text */}
+      <div className="footer__bar">
+        <ul className="Info">
+          <li className="item">
+            <FaEnvelope className="icon" aria-hidden="true" />
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          </li>
+          <li className="item">
+            <FaInstagram className="icon" aria-hidden="true" />
+            <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer">
+              {CONTACT.instagramHandle}
             </a>
-          </div>
-          <div className="Telefon item">
-            <FaPhone className="icon" />
-            <a href="tel:+420774867166">+420774867166</a>
-          </div>
-        </div>
-        <div className="footer-note">
-          <span>Made with love</span>
-          <small>© 2025</small>
-        </div>
+          </li>
+          <li className="item">
+            <FaPhone className="icon" aria-hidden="true" />
+            <a href={`tel:${CONTACT.phone}`}>{CONTACT.phoneDisplay}</a>
+          </li>
+        </ul>
+        <p className="footer-note">© {new Date().getFullYear()} Marta Duo</p>
       </div>
     </footer>
   );

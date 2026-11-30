@@ -1,63 +1,58 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './Works.css';
-import Follow from '../../../assets/Follow.png';
-import naseFotka from '../../../assets/naseFotka.png';
-
+import Follow from '../../../assets/Follow.webp';
 import Music from './Music.jsx';
+import { Repertoire } from '../Repertoire/Repertoire.jsx';
+import { CONTACT, TRACKS } from '../../data/site.js';
+import { useI18n } from '../../i18n/index.js';
 
 export const Works = () => {
+  const { t } = useI18n();
   const fotkaRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    const el = fotkaRef.current;
+    if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
+          observer.disconnect();
         }
       },
-      { threshold: 0.3 }, // Процент видимости, когда активируется анимация
+      { threshold: 0.3 },
     );
-
-    if (fotkaRef.current) {
-      observer.observe(fotkaRef.current);
-    }
-
-    return () => {
-      if (fotkaRef.current) {
-        observer.unobserve(fotkaRef.current);
-      }
-    };
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   return (
     <section className="works-section">
       <div className="firstblock">
-        <div className="text-left">
-          <p>
-            Jsme Marta Duo - housle a cello, dva nástroje, dva hlasy, jedna
-            duše. Naše hudební cesta začala dávno předtím, něž jsme si
-            uvědomili, že patříme na pódium společně. Hrály jsme v orchestrech,
-            cestovaly od Evropy do Asii, spolupracovaly se skvělými sólisty a
-            nasávali inspiraci na každém kroku.
-          </p>
-        </div>
-        <div
-          className={`image-right ${isVisible ? 'visible' : ''}`}
-          ref={fotkaRef}
-        >
-          <img src={Follow} alt="Work" />
+        <p className="text-left">{t.works.intro}</p>
+        {/* observe the static wrapper – the sliding link starts off-screen */}
+        <div ref={fotkaRef}>
+          <a
+            href={CONTACT.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`image-right ${isVisible ? 'visible' : ''}`}
+          >
+            <img
+              src={Follow}
+              width="1000"
+              height="869"
+              loading="lazy"
+              alt={t.works.followAlt(CONTACT.instagramHandle)}
+            />
+          </a>
         </div>
       </div>
-      <div className="photo-player">
-        <div className="music-photo-row">
-          <div className="music-block">
-            <Music />
-          </div>
-          <div className="naseFotka">
-            <img src={naseFotka} alt="naseFotka" />
-          </div>
-        </div>
+
+      <div className="music-photo-row">
+        <Music tracks={TRACKS.slice(0, 3)} showMore />
+        <Repertoire />
       </div>
     </section>
   );

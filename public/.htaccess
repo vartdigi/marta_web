@@ -1,0 +1,30 @@
+# Marta Duo – Apache config (copied to the web root by the build)
+
+# Single-page app: pages like /music exist only in the browser router, so any
+# request that isn't a real file or folder is answered with index.html.
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteBase /
+
+	# real files and folders (assets, images, audio, /api/*.php) are served as-is
+	RewriteCond %{REQUEST_FILENAME} -f [OR]
+	RewriteCond %{REQUEST_FILENAME} -d
+	RewriteRule ^ - [L]
+
+	# a missing file under these folders should stay a real 404, not the app
+	RewriteRule ^(api|assets|images|audio)/ - [L]
+
+	RewriteRule ^ index.html [L]
+</IfModule>
+
+# Files in /assets have a content hash in their name, so they can be cached for
+# a long time. Everything else (gallery images, audio) keeps the default
+# caching, and index.html is always re-checked so new versions show up at once.
+<IfModule mod_headers.c>
+	<If "%{REQUEST_URI} =~ m#^/assets/#">
+		Header set Cache-Control "public, max-age=31536000, immutable"
+	</If>
+	<FilesMatch "\.html$">
+		Header set Cache-Control "no-cache"
+	</FilesMatch>
+</IfModule>
