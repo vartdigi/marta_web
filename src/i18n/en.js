@@ -149,14 +149,14 @@ export default {
     repertoireTitle: 'Repertoire',
     repertoireText:
       'From Bach and Piazzolla to today’s hits. We choose and arrange the pieces to suit the character of the event.',
-    repertoireDownload: 'Download repertoire (PDF)',
+    repertoireView: 'View the repertoire',
     repertoireByEmail: 'We’ll gladly send you the full repertoire by email.',
     repertoireRequest: 'Request the repertoire',
     moreVideos: 'You’ll find more videos and concert footage on our YouTube channel and Instagram.',
   },
 
   common: {
-    book: 'Book a performance',
+    book: 'I want to hear you live',
   },
 
   footer: {

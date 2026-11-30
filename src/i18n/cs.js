@@ -154,14 +154,14 @@ export default {
     repertoireTitle: 'Repertoár',
     repertoireText:
       'Od Bacha přes Piazzollu až po současné hity. Skladby vybíráme a aranžujeme podle charakteru akce.',
-    repertoireDownload: 'Stáhnout repertoár (PDF)',
+    repertoireView: 'Prohlédnout repertoár',
     repertoireByEmail: 'Kompletní repertoár vám rády pošleme e-mailem.',
     repertoireRequest: 'Vyžádat repertoár',
     moreVideos: 'Další videa a záběry z koncertů najdete na našem YouTube kanálu a Instagramu.',
   },
 
   common: {
-    book: 'Poptat vystoupení',
+    book: 'Chci vás slyšet live',
   },
 
   footer: {

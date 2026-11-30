@@ -5,6 +5,7 @@ import { HeaderItems } from './HeaderItems/HeaderItems.jsx';
 import { LangSwitch } from './LangSwitch.jsx';
 import { useI18n } from '../../i18n/index.js';
 import { pageFromPath } from '../../i18n/routes.js';
+import logo from '../../../assets/logo-marta.webp';
 import menuIcon from '../../../assets/menu.png';
 import closeIcon from '../../../assets/krizek.png';
 
@@ -13,6 +14,15 @@ export const Header = () => {
   const location = useLocation();
   const { t, path } = useI18n();
   const isHome = pageFromPath(location.pathname) === 'home';
+
+  // the header is always on screen; once the page is scrolled it turns compact
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // close the mobile menu after every navigation
   useEffect(() => {
@@ -27,10 +37,17 @@ export const Header = () => {
   }, [menuOpened]);
 
   return (
-    <header className={`site-header ${isHome ? 'site-header--overlay' : ''}`}>
+    <header
+      className={[
+        'site-header',
+        isHome && 'site-header--overlay',
+        scrolled && 'site-header--scrolled',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
       <Link to={path('home')} className="site-logo" aria-label={t.header.logoLabel}>
-        <span className="site-logo__marta">MARTA</span>
-        <span className="site-logo__duo">duo</span>
+        <img className="site-logo__img" src={logo} width="1400" height="318" alt="Marta Duo" />
       </Link>
 
       <nav className="navigation" aria-label={t.header.mainNav}>

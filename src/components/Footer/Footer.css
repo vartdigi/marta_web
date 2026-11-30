@@ -3,47 +3,57 @@
   font-family: var(--font-nav);
 }
 
-/* keep the whole baked-in "Stay tuned…" text visible at every width */
+.footer__hero {
+  position: relative;
+}
+
+/* keep the whole baked-in "Stay tuned…" text visible at every width, with
+   clear picture left under it for the contacts */
 .footer__banner {
   width: 100%;
   aspect-ratio: 1459 / 888;
-  max-height: 520px;
+  max-height: max(560px, 38vw);
   object-fit: cover;
-  object-position: 50% 30%;
+  object-position: 50% 38%;
 }
 
 .footer__bar {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 28px var(--gutter) 28px;
+  padding: 20px var(--gutter);
   text-align: center;
 }
 
+/* one horizontal row on the picture: three equal columns, so the middle
+   contact sits on the page's centre line under the banner text */
 .Info {
   list-style: none;
   margin: 0;
   padding: 0;
-  /* three equal columns, so the middle contact sits on the page's centre
-     line no matter how long the e-mail or phone number is */
+  position: absolute;
+  left: 50%;
+  bottom: clamp(24px, 3.2vw, 48px);
+  transform: translateX(-50%);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: min(100%, 960px);
+  width: min(100% - 2 * var(--gutter), 1040px);
   gap: 16px 24px;
-  font-size: 16px;
+  font-size: clamp(16px, 1.35vw, 20px);
 }
 
 .item {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 10px;
   font-weight: 700;
+  color: #191721;
 }
 
 .icon {
-  font-size: 14px;
-  color: #191721;
+  flex-shrink: 0;
+  font-size: 0.95em;
 }
 
 .item a {
@@ -57,7 +67,7 @@
 
 /* same small tracked-capitals label style as the hero tagline and quote */
 .footer-note {
-  margin: 28px 0 0;
+  margin: 0;
   font-family: var(--font-nav);
   font-size: 12px;
   font-weight: 400;
@@ -69,9 +79,21 @@
   color: #2f2d2e;
 }
 
-@media (max-width: 760px) {
+/* phones and small tablets: the banner is too small to carry the contacts,
+   so they stack below it */
+@media (max-width: 860px) {
   .Info {
+    position: static;
+    transform: none;
     grid-template-columns: 1fr;
+    width: auto;
+    gap: 14px;
+    padding: 28px var(--gutter) 8px;
     font-size: 15px;
+  }
+
+  .item {
+    flex-direction: column;
+    gap: 6px;
   }
 }

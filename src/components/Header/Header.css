@@ -1,5 +1,14 @@
+/* The header is fixed, so the navigation is always within reach. --header-h is
+   its height at the top of a page; pages reserve that much room for it. */
+:root {
+  --header-h: 108px;
+}
+
 .site-header {
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
   display: flex;
   align-items: center;
@@ -8,38 +17,47 @@
   padding: 16px var(--gutter);
   background: var(--bg);
   font-family: var(--font-nav);
+  transition: padding 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* room for the fixed header (the home page's hero makes its own, see Main_page.css) */
+.site-header:not(.site-header--overlay) + main {
+  padding-top: var(--header-h);
 }
 
 /* home page: header floats transparently over the hero's wall colour */
 .site-header--overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
   background: transparent;
 }
 
-/* small wordmark – same fonts as the hero title */
+/* scrolled: compact bar with a solid background on every page */
+.site-header.site-header--scrolled {
+  padding-block: 8px;
+  background: rgba(234, 237, 240, 0.94);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+}
+
+.site-header--scrolled .site-logo__img {
+  height: 48px;
+}
+
+/* the duo's logo picture (lettering on brush strokes and wave lines) */
 .site-logo {
   display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
   text-decoration: none;
-  color: var(--text);
   /* pushes the navigation, language switch and menu button to the right */
   margin-right: auto;
 }
 
-.site-logo__marta {
-  font-family: var(--font-logo);
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: 0.3em;
-}
-
-.site-logo__duo {
-  font-family: var(--font-duo);
-  font-size: 16px;
+.site-logo__img {
+  display: block;
+  height: 64px;
+  width: auto;
+  transition: height 0.25s ease;
+  /* the picture has empty space on its left – line the artwork up with the page edge */
+  margin-left: -10px;
 }
 
 .navigation {
@@ -62,36 +80,41 @@
   color: var(--accent);
 }
 
-/* ---------- language switch: 🇨🇿 / 🇬🇧 ---------- */
+/* ---------- language switch: CZ / EN ---------- */
 .lang-switch {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 16px;
+  font-size: 15px;
+  letter-spacing: 0.12em;
   color: var(--muted);
-  /* flags and the "/" are controls, not text – they can't be selected with the cursor */
+  /* a control, not text – it can't be selected with the cursor */
   -webkit-user-select: none;
   user-select: none;
 }
 
-/* the flags are emoji; the current language is full colour, the other faded */
+/* the current language is dark and bold, the other one muted until hovered */
 .lang-switch a,
 .lang-switch__current {
-  font-size: 26px;
+  /* taller than the letters, so it is easy to tap */
+  padding: 6px 0;
   line-height: 1;
   text-decoration: none;
 }
 
+.lang-switch__current {
+  color: var(--text);
+  font-weight: 700;
+}
+
 .lang-switch a {
-  opacity: 0.45;
-  filter: grayscale(0.6);
-  transition: opacity 0.2s ease, filter 0.2s ease;
+  color: var(--muted);
+  transition: color 0.2s ease;
 }
 
 .lang-switch a:hover,
 .lang-switch a:focus-visible {
-  opacity: 1;
-  filter: none;
+  color: var(--accent);
 }
 
 /* ---------- hamburger (mobile / tablet) ---------- */
@@ -99,14 +122,18 @@
   display: none;
   background: none;
   border: none;
-  padding: 8px;
-  margin: -8px;
+  /* generous tap target; the negative margin keeps the icon on the layout edge */
+  padding: 12px;
+  margin: -12px;
   cursor: pointer;
 }
 
+/* wide enough to hit comfortably with a thumb; both icons keep their proportions */
 .menu-icon {
-  width: 32px;
-  height: 32px;
+  display: block;
+  width: 40px;
+  height: 30px;
+  object-fit: contain;
 }
 
 .hamburger-menu {
@@ -131,11 +158,38 @@
 }
 
 @media (max-width: 900px) {
-  /* more air above and below the logo (the hero's padding-top matches this) */
+  :root {
+    --header-h: 131px;
+  }
+
+  /* logo top left with the language switch right under it; the menu button is
+     centred against both on the right. The total height matches the hero's
+     padding-top (see Main_page.css). */
   .site-header {
-    padding-block: 44px;
-    /* logo, flags and menu button must fit next to each other on a 320px phone */
-    gap: 16px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 8px;
+    padding-block: 24px;
+  }
+
+  .site-logo {
+    grid-area: 1 / 1;
+    justify-self: start;
+  }
+
+  .site-logo__img {
+    height: 48px;
+  }
+
+  .lang-switch {
+    grid-area: 2 / 1;
+    justify-self: start;
+    /* starts under the "M" of the logo: the lettering begins 29.8 % into the
+       picture, which is 48px tall (1400 × 318) and shifted 10px to the left;
+       4px more evens out the thin serif of the "M" against the "C" */
+    margin-left: calc(48px * 1400 / 318 * 0.298 - 14px);
   }
 
   .navigation {
@@ -144,7 +198,28 @@
 
   .menu-icon-button {
     display: block;
-    flex-shrink: 0;
+    grid-area: 1 / 2 / span 2;
+  }
+
+  /* scrolled: one compact row – logo, language switch, menu button */
+  .site-header.site-header--scrolled {
+    grid-template-columns: 1fr auto auto;
+    column-gap: 14px;
+    row-gap: 0;
+    padding-block: 10px;
+  }
+
+  .site-header--scrolled .site-logo__img {
+    height: 36px;
+  }
+
+  .site-header--scrolled .lang-switch {
+    grid-area: 1 / 2;
+    margin-left: 0;
+  }
+
+  .site-header--scrolled .menu-icon-button {
+    grid-area: 1 / 3;
   }
 }
 

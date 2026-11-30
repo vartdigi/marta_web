@@ -13,8 +13,9 @@ export const Repertoire = () => {
       <h2>{p.repertoireTitle}</h2>
       <p>{p.repertoireText}</p>
       {repertoirePdf ? (
-        <a className="btn btn--solid" href={repertoirePdf} download>
-          {p.repertoireDownload}
+        // opens the PDF in a new tab, so visitors can browse it without downloading
+        <a className="btn btn--solid" href={repertoirePdf} target="_blank" rel="noopener noreferrer">
+          {p.repertoireView}
         </a>
       ) : (
         <>

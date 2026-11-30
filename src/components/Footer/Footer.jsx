@@ -8,17 +8,17 @@ export const Footer = () => {
   const { t } = useI18n();
   return (
     <footer id="contact" className="site-footer">
-      <img
-        className="footer__banner"
-        src={FooterPic}
-        width="1459"
-        height="888"
-        loading="lazy"
-        alt={t.footer.bannerAlt}
-      />
-
-      {/* contacts sit under the banner, so they never overlap its text */}
-      <div className="footer__bar">
+      {/* desktop: contacts lie in one row on the light bottom of the banner,
+          under its baked-in text; on phones they follow below it */}
+      <div className="footer__hero">
+        <img
+          className="footer__banner"
+          src={FooterPic}
+          width="1459"
+          height="888"
+          loading="lazy"
+          alt={t.footer.bannerAlt}
+        />
         <ul className="Info">
           <li className="item">
             <FaEnvelope className="icon" aria-hidden="true" />
@@ -35,6 +35,9 @@ export const Footer = () => {
             <a href={`tel:${CONTACT.phone}`}>{CONTACT.phoneDisplay}</a>
           </li>
         </ul>
+      </div>
+
+      <div className="footer__bar">
         <p className="footer-note">© {new Date().getFullYear()} Marta Duo</p>
       </div>
     </footer>

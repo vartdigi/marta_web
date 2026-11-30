@@ -19,7 +19,8 @@
 }
 
 .hero__logo {
-	--marta-size: clamp(44px, 9vw, 120px);
+	/* grows faster on phones than a plain vw size, same 120px cap on desktop */
+	--marta-size: clamp(48px, 6vw + 34px, 120px);
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -137,7 +138,7 @@
 /* the header is taller on mobile / tablet (see Header.css) */
 @media (max-width: 900px) {
 	.hero {
-		padding-top: 120px;
+		padding-top: 152px;
 	}
 }
 

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './Works.css';
 import Follow from '../../../assets/Follow.webp';
+import duoPhoto from '../../../assets/naseFotka.webp';
 import Music from './Music.jsx';
-import { Repertoire } from '../Repertoire/Repertoire.jsx';
 import { CONTACT, TRACKS } from '../../data/site.js';
 import { useI18n } from '../../i18n/index.js';
 
@@ -52,7 +52,15 @@ export const Works = () => {
 
       <div className="music-photo-row">
         <Music tracks={TRACKS.slice(0, 3)} showMore />
-        <Repertoire />
+        {/* the repertoire card lives on the music page; here the photo gets the room */}
+        <img
+          className="music-photo"
+          src={duoPhoto}
+          width="472"
+          height="708"
+          loading="lazy"
+          alt={t.works.photoAlt}
+        />
       </div>
     </section>
   );
