@@ -1,0 +1,3 @@
+# Netlify: single-page app – pages like /music or /en exist only in the browser
+# router, so any address that isn't a real file is answered with index.html.
+/*  /index.html  200

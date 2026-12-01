@@ -48,5 +48,23 @@
   </head>
   <body>
     <div id="app"></div>
+
+    <!--
+      Netlify Forms: static copy of the inquiry form (src/components/Kontakt).
+      Netlify registers forms from the deployed HTML, not from React, so the
+      form name and every field name must match the React form. Never shown.
+    -->
+    <form name="poptavka" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="subject" data-remove-prefix value="Poptávka z webu Marta Duo (%{submissionId})" />
+      <input name="jmeno" />
+      <input name="email" type="email" />
+      <input name="telefon" />
+      <input name="typ" />
+      <input name="datum" />
+      <input name="misto" />
+      <textarea name="zprava"></textarea>
+      <input name="jazyk" />
+      <input name="bot-field" />
+    </form>
   </body>
 </html>

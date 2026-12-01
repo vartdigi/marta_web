@@ -1,11 +1,14 @@
 import './Kontakt.css';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { FaEnvelope, FaInstagram, FaPhone } from 'react-icons/fa';
 import { CONTACT } from '../../data/site.js';
 import { useI18n } from '../../i18n/index.js';
 
-// PHP handler on the hosting (public/api/send-offer.php) – it e-mails the inquiry.
-const FORM_ENDPOINT = '/api/send-offer.php';
+// The inquiry is handled by Netlify Forms, which e-mails it to Marta Duo (the
+// address is set in the Netlify dashboard). Netlify learns about the form from
+// the hidden static copy in src/index.html, not from React – the form name and
+// every field name must be the same in both places.
+const FORM_NAME = 'poptavka';
 
 // What the inquiry e-mail says – always Czech, whatever language the visitor
 // sees. The labels are t.contact.eventOptions (same order).
@@ -15,39 +18,31 @@ export const Kontakt = () => {
   const { lang, t } = useI18n();
   const c = t.contact;
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
-  const [errorMessage, setErrorMessage] = useState('');
-  // when the form was shown – the handler rejects implausibly fast (bot) submits
-  const shownAt = useRef(Date.now());
 
   const onSubmit = async (e) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const payload = {
-      ...Object.fromEntries(new FormData(form)),
-      elapsed: Date.now() - shownAt.current,
-      lang, // the handler answers in this language
-    };
+    const data = new FormData(form);
+
+    // 2026-06-12 -> 12. 6. 2026, the way Marta Duo reads it in the e-mail
+    const [year, month, day] = String(data.get('datum') || '').split('-');
+    const date = day ? `${Number(day)}. ${Number(month)}. ${year}` : '';
+    data.set('datum', date);
+    data.set('subject', ['Poptávka', data.get('typ') || 'akce', date].filter(Boolean).join(' – '));
 
     setStatus('sending');
-    setErrorMessage('');
     try {
-      const res = await fetch(FORM_ENDPOINT, {
+      // Netlify accepts form posts on any page of the site, URL-encoded only
+      const res = await fetch('/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString(),
       });
-      // a non-JSON reply means the PHP handler isn't running (e.g. local dev)
-      const result = await res.json().catch(() => null);
-      if (!res.ok || !result?.success) {
-        // 4xx = something the visitor can fix (validation, rate limit) – show it
-        if (result?.message && res.status >= 400 && res.status < 500) {
-          setErrorMessage(result.message);
-        }
-        setStatus('error');
-        return;
+      // not OK = the form isn't registered at Netlify (or this is local dev)
+      if (!res.ok) {
+        throw new Error(`Form submission failed: ${res.status}`);
       }
       form.reset();
-      shownAt.current = Date.now();
       setStatus('sent');
     } catch {
       setStatus('error');
@@ -121,8 +116,11 @@ export const Kontakt = () => {
             <label htmlFor="zprava">{c.message} *</label>
             <textarea id="zprava" name="zprava" rows="5" required />
           </div>
-          {/* honeypot – hidden from people, bots fill it in */}
-          <input type="text" name="website" tabIndex="-1" autoComplete="off" className="visually-hidden" aria-hidden="true" />
+          <input type="hidden" name="form-name" value={FORM_NAME} />
+          {/* which language to answer in */}
+          <input type="hidden" name="jazyk" value={lang === 'en' ? 'angličtina' : 'čeština'} />
+          {/* honeypot – hidden from people, bots fill it in and Netlify drops the inquiry */}
+          <input type="text" name="bot-field" tabIndex="-1" autoComplete="off" className="visually-hidden" aria-hidden="true" />
 
           <button type="submit" className="btn btn--solid" disabled={status === 'sending'}>
             {status === 'sending' ? c.sending : c.submit}
@@ -130,7 +128,7 @@ export const Kontakt = () => {
 
           <p className="kontakt__status" role="status">
             {status === 'sent' && c.sent}
-            {status === 'error' && (errorMessage || c.error(CONTACT.email))}
+            {status === 'error' && c.error(CONTACT.email)}
           </p>
         </form>
       </div>
